@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nifty 50 Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-4xl space-y-8">
+        <header class="flex flex-col items-center justify-center text-center">
+            <h1 class="text-4xl font-bold text-gray-800 tracking-tight">Nifty 50 Performance Dashboard</h1>
+            <p class="text-gray-500 mt-2 text-lg">Real-time and historical data at your fingertips.</p>
+        </header>
+
+        <!-- Current Price Display -->
+        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-semibold text-gray-700">Last Closing Price</h2>
+                    <p id="last-price" class="text-4xl font-bold text-green-600 mt-2 animate-pulse">Fetching data...</p>
+                </div>
+                <div class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                    <span class="inline-block w-2 h-2 mr-1 rounded-full bg-green-500 animate-ping"></span> Live
+                </div>
+            </div>
+        </div>
+
+        <!-- Historical Chart Section -->
+        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">Historical Price Chart (Last 45 Days)</h2>
+            <div class="relative h-96">
+                <canvas id="priceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- How to Use Instructions -->
+        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200 shadow-sm">
+            <h3 class="text-xl font-semibold text-blue-800 mb-2">How to Use</h3>
+            <p class="text-blue-700">
+                To make this dashboard functional, you need to modify your Python script to serve this HTML file and provide the data. You can achieve this using a library like Flask or FastAPI. The data should be passed to the JavaScript to populate the dashboard.
+            </p>
+        </div>
+
+        <footer class="text-center text-gray-400 text-sm mt-8">
+            <p>&copy; 2025 Nifty 50 Dashboard. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Use a function to set the closing price
+        function setLastPrice(price) {
+            const lastPriceElement = document.getElementById('last-price');
+            lastPriceElement.textContent = `₹${price}`;
+            lastPriceElement.classList.remove('animate-pulse');
+        }
+
+        // Use a function to draw the chart with historical data
+        function drawChart(dates, prices) {
+            const ctx = document.getElementById('priceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Closing Price',
+                        data: prices,
+                        borderColor: 'rgb(34, 197, 94)',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        tension: 0.3,
+                        pointRadius: 3,
+                        pointBackgroundColor: 'rgb(34, 197, 94)',
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: false,
+                            grid: {
+                                color: 'rgba(200, 200, 200, 0.2)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Example data to show how it would look.
+        // In a real application, you would fetch this data from your Python backend.
+        const exampleDates = ['Oct 1', 'Oct 2', 'Oct 3', 'Oct 4', 'Oct 5', 'Oct 6', 'Oct 7'];
+        const examplePrices = [19750, 19820, 19780, 19900, 19850, 20050, 20100];
+        
+        // Call the functions with the example data
+        setLastPrice(19875.50);
+        drawChart(exampleDates, examplePrices);
+
+    </script>
+</body>
+</html>
